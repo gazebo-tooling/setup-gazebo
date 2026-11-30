@@ -29,3 +29,10 @@ export async function unlinkPackage(packageName: string): Promise<number> {
 export async function linkPackage(packageName: string): Promise<number> {
 	return utils.exec("brew", ["link", `${packageName}`]);
 }
+
+/**
+ * Run brew update
+ */
+export async function updateBrew(): Promise<void> {
+	utils.exec("brew", ["update"]);
+}
