@@ -205,14 +205,11 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          # macOS Sonoma
-          - macos-14
-
           # macOS Sequoia
           - macos-15
 
-          # macOS Tahoe (not available in GH)
-          # macos-16
+          # macOS Tahoe
+          - macos-26
         gazebo_distribution:
           - ionic
           - jetty
