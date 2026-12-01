@@ -25756,6 +25756,7 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.runBrew = runBrew;
 exports.unlinkPackage = unlinkPackage;
 exports.linkPackage = linkPackage;
+exports.updateBrew = updateBrew;
 const utils = __importStar(__nccwpck_require__(1314));
 /**
  * Run brew install on a list of specified packages.
@@ -25788,6 +25789,14 @@ function unlinkPackage(packageName) {
 function linkPackage(packageName) {
     return __awaiter(this, void 0, void 0, function* () {
         return utils.exec("brew", ["link", `${packageName}`]);
+    });
+}
+/**
+ * Run brew update
+ */
+function updateBrew() {
+    return __awaiter(this, void 0, void 0, function* () {
+        utils.exec("brew", ["update"]);
     });
 }
 
@@ -26091,6 +26100,7 @@ const brew = __importStar(__nccwpck_require__(9586));
 function addBrewRepo() {
     return __awaiter(this, void 0, void 0, function* () {
         yield utils.exec("brew", ["tap", "osrf/simulation"]);
+        yield utils.exec("brew", ["trust", "osrf/simulation"]);
     });
 }
 /**
@@ -26119,6 +26129,7 @@ function overwritePythonInstall() {
 function runMacOs() {
     return __awaiter(this, void 0, void 0, function* () {
         yield addBrewRepo();
+        yield brew.updateBrew();
         yield overwritePythonInstall();
         const gazeboDistros = yield utils.getRequiredGazeboDistributions();
         for (const gazeboDistro of gazeboDistros) {

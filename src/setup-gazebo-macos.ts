@@ -6,6 +6,7 @@ import * as brew from "./package_manager/brew";
  */
 async function addBrewRepo(): Promise<void> {
 	await utils.exec("brew", ["tap", "osrf/simulation"]);
+	await utils.exec("brew", ["trust", "osrf/simulation"]);
 }
 
 /**
@@ -33,6 +34,8 @@ export async function overwritePythonInstall(): Promise<void> {
  */
 export async function runMacOs(): Promise<void> {
 	await addBrewRepo();
+
+	await brew.updateBrew();
 
 	await overwritePythonInstall();
 

@@ -205,14 +205,11 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          # macOS Sonoma
-          - macos-14
-
           # macOS Sequoia
           - macos-15
 
-          # macOS Tahoe (not available in GH)
-          # macos-16
+          # macOS Tahoe
+          - macos-26
     steps:
       - uses: actions/checkout@v6
         with:
@@ -223,7 +220,7 @@ jobs:
       - name: 'Check Gazebo installation on macOS runner'
         uses: ./
         with:
-          required-gazebo-distributions: 'ionic'
+          required-gazebo-distributions: 'jetty'
       - name: 'Test Gazebo installation'
         run: 'gz sim --versions'
 
